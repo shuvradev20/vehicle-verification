@@ -1,0 +1,62 @@
+@import "tailwindcss";
+:root {
+  font-family: Helvetica, system-ui, Avenir, Arial, sans-serif;
+  line-height: 1.5;
+  font-weight: 400;
+
+  color-scheme: light dark;
+  color: rgba(255, 255, 255, 0.87);
+  background-color: #242424;
+
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  min-width: 100vw;
+  min-height: 100vh;
+}
+
+input[type="password"]::-ms-reveal,
+input[type="password"]::-ms-clear,
+input[type="password"]::-webkit-contacts-auto-fill-button,
+input[type="password"]::-webkit-credentials-auto-fill-button,
+input[type="password"]::-webkit-password-toggle {
+  display: none !important;
+}
+
+
+
+@media print {
+  html, body {
+    margin: 0;
+    padding: 0;
+    height: 297mm;
+    overflow: hidden; /* avoid extra scroll/page */
+  }
+
+  body * {
+    visibility: hidden;
+  }
+
+  #sticker-print, #sticker-print * {
+    visibility: visible;
+    -webkit-print-color-adjust: exact; /* Chrome/Edge */
+    print-color-adjust: exact;         /* Firefox */
+  }
+
+  #sticker-print {
+    position: absolute;
+    top: 5mm; 
+    left: 50%;
+    transform: translateX(-50%) scale(1.2); 
+    transform-origin: top center;
+    background-color: "rgb(246, 246, 246)";
+    page-break-inside: avoid;
+  }
+}
+
